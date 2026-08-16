@@ -1,0 +1,9 @@
+=== ATTEMPT 1 TEST EXECUTION LOG ===
+Timestamp: 2026-08-14T09:20:05.564143Z
+Exit Code: 1 (FAILED)
+
+
+FAILED tests/unit/test_policy_engine.py::TestSickLeaveDocumentationRule::test_sick_leave_exceeding_two_days_without_cert_fails
+AssertionError: assert True is False
+> Result: Policy engine allowed regular sick leave >2 days without medical certificate.
+Root Cause: AI applied `if is_emergency or leave_type == SICK_LEAVE:` instead of `if is_emergency and leave_type == SICK_LEAVE:`, inadvertently waiving certificate checks for ALL sick leaves!

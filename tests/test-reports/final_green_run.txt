@@ -1,0 +1,42 @@
+============================= FINAL GREEN RUN TEST REPORT =============================
+Target: LeaveFlow Pro Enterprise Policy Engine
+Objective: Full regression & verification pass across all unit, integration, and E2E suites.
+Timestamp: 2026-08-14T14:47:08+05:30
+Test Runner: Pytest 9.1.1 on Python 3.11.7 (Windows)
+
+COMMAND EXECUTED:
+py -m pytest tests/ -v
+
+RESULTS:
+============================= test session starts =============================
+platform win32 -- Python 3.11.7, pytest-9.1.1, pluggy-1.6.0
+cachedir: .pytest_cache
+rootdir: D:\Koushik\Tactive project
+plugins: anyio-3.7.1, asyncio-1.4.0, cov-7.1.0
+collected 20 items
+
+tests/e2e/test_browser_flows.py::test_complete_e2e_journey PASSED        [  5%]
+tests/integration/test_api_workflows.py::test_leave_calculation_simulator_endpoint PASSED [ 10%]
+tests/integration/test_api_workflows.py::test_single_tier_approval_flow PASSED [ 15%]
+tests/integration/test_api_workflows.py::test_multi_tier_approval_flow PASSED [ 20%]
+tests/integration/test_api_workflows.py::test_leave_cancellation_and_balance_refund PASSED [ 25%]
+tests/integration/test_security_rbac.py::test_unauthenticated_request_rejected PASSED [ 30%]
+tests/integration/test_security_rbac.py::test_invalid_jwt_signature_rejected PASSED [ 35%]
+tests/integration/test_security_rbac.py::test_employee_cannot_access_manager_approvals_queue PASSED [ 40%]
+tests/integration/test_security_rbac.py::test_employee_cannot_approve_requests PASSED [ 45%]
+tests/integration/test_security_rbac.py::test_invalid_date_range_validation_error PASSED [ 50%]
+tests/integration/test_security_rbac.py::test_security_headers_present PASSED [ 55%]
+tests/unit/test_policy_engine.py::TestWorkingDaysCalculation::test_single_weekday PASSED [ 60%]
+tests/unit/test_policy_engine.py::TestWorkingDaysCalculation::test_full_work_week PASSED [ 65%]
+tests/unit/test_policy_engine.py::TestWorkingDaysCalculation::test_weekend_only_span PASSED [ 70%]
+tests/unit/test_policy_engine.py::TestSandwichRuleEngine::test_friday_to_monday_sandwich_penalty PASSED [ 75%]
+tests/unit/test_policy_engine.py::TestSandwichRuleEngine::test_sick_leave_is_exempt_from_sandwich PASSED [ 80%]
+tests/unit/test_policy_engine.py::TestProbationPeriodRules::test_probation_overrun_rejected PASSED [ 85%]
+tests/unit/test_policy_engine.py::TestSickLeaveDocumentationRule::test_sick_leave_exceeding_two_days_without_cert_fails PASSED [ 90%]
+tests/unit/test_policy_engine.py::TestSickLeaveDocumentationRule::test_sick_leave_exceeding_two_days_with_cert_passes PASSED [ 95%]
+tests/unit/test_policy_engine.py::TestMultiTierEscalationTriggers::test_leave_greater_than_three_days_requires_hr_escalation PASSED [100%]
+
+============================= 20 passed in 0.79s ==============================
+
+STATUS: PASSED (100% test success rate)
+===============================================================================

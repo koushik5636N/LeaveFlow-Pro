@@ -1,0 +1,68 @@
+============================= DELIBERATE RED RUN TEST REPORT =============================
+Target: LeaveFlow Pro Enterprise Policy Engine
+Objective: Prove test suite ability to catch regressions and business logic mutations.
+Mutation Injected: Disabled Sandwich Rule logic in `PolicyEngine.evaluate_sandwich_rule()`.
+Timestamp: 2026-08-14T14:46:41+05:30
+Test Runner: Pytest 9.1.1 on Python 3.11.7 (Windows)
+
+COMMAND EXECUTED:
+py -m pytest tests/ -v
+
+RESULTS:
+============================= test session starts =============================
+platform win32 -- Python 3.11.7, pytest-9.1.1, pluggy-1.6.0
+cachedir: .pytest_cache
+rootdir: D:\Koushik\Tactive project
+plugins: anyio-3.7.1, asyncio-1.4.0, cov-7.1.0
+collected 20 items
+
+tests/e2e/test_browser_flows.py::test_complete_e2e_journey FAILED        [  5%]
+tests/integration/test_api_workflows.py::test_leave_calculation_simulator_endpoint FAILED [ 10%]
+tests/integration/test_api_workflows.py::test_single_tier_approval_flow PASSED [ 15%]
+tests/integration/test_api_workflows.py::test_multi_tier_approval_flow PASSED [ 20%]
+tests/integration/test_api_workflows.py::test_leave_cancellation_and_balance_refund PASSED [ 25%]
+tests/integration/test_security_rbac.py::test_unauthenticated_request_rejected PASSED [ 30%]
+tests/integration/test_security_rbac.py::test_invalid_jwt_signature_rejected PASSED [ 35%]
+tests/integration/test_security_rbac.py::test_employee_cannot_access_manager_approvals_queue PASSED [ 40%]
+tests/integration/test_security_rbac.py::test_employee_cannot_approve_requests PASSED [ 45%]
+tests/integration/test_security_rbac.py::test_invalid_date_range_validation_error PASSED [ 50%]
+tests/integration/test_security_rbac.py::test_security_headers_present PASSED [ 55%]
+tests/unit/test_policy_engine.py::TestWorkingDaysCalculation::test_single_weekday PASSED [ 60%]
+tests/unit/test_policy_engine.py::TestWorkingDaysCalculation::test_full_work_week PASSED [ 65%]
+tests/unit/test_policy_engine.py::TestWorkingDaysCalculation::test_weekend_only_span PASSED [ 70%]
+tests/unit/test_policy_engine.py::TestSandwichRuleEngine::test_friday_to_monday_sandwich_penalty FAILED [ 75%]
+tests/unit/test_policy_engine.py::TestSandwichRuleEngine::test_sick_leave_is_exempt_from_sandwich PASSED [ 80%]
+tests/unit/test_policy_engine.py::TestProbationPeriodRules::test_probation_overrun_rejected PASSED [ 85%]
+tests/unit/test_policy_engine.py::TestSickLeaveDocumentationRule::test_sick_leave_exceeding_two_days_without_cert_fails PASSED [ 90%]
+tests/unit/test_policy_engine.py::TestSickLeaveDocumentationRule::test_sick_leave_exceeding_two_days_with_cert_passes PASSED [ 95%]
+tests/unit/test_policy_engine.py::TestMultiTierEscalationTriggers::test_leave_greater_than_three_days_requires_hr_escalation PASSED [100%]
+
+================================== FAILURES ===================================
+__________________________ test_complete_e2e_journey __________________________
+>       assert sim["sandwich_rule_applied"] is True
+E       assert False is True
+tests\e2e\test_browser_flows.py:35: AssertionError
+
+__________________ test_leave_calculation_simulator_endpoint __________________
+>       assert data["sandwich_rule_applied"] is True
+E       assert False is True
+tests\integration\test_api_workflows.py:26: AssertionError
+
+________ TestSandwichRuleEngine.test_friday_to_monday_sandwich_penalty ________
+>       assert result.is_sandwich_applied is True
+E       AssertionError: assert False is True
+E        +  where False = SandwichDetail(is_sandwich_applied=False, working_days=2, weekend_days_penalized=0, total_deduction_days=2.0, reason='Deliberate Red Run: Sandwich rule calculation disabled.').is_sandwich_applied
+tests\unit\test_policy_engine.py:75: AssertionError
+
+=========================== short test summary info ===========================
+FAILED tests/e2e/test_browser_flows.py::test_complete_e2e_journey - assert False is True
+FAILED tests/integration/test_api_workflows.py::test_leave_calculation_simulator_endpoint - assert False is True
+FAILED tests/unit/test_policy_engine.py::TestSandwichRuleEngine::test_friday_to_monday_sandwich_penalty - AssertionError: assert False is True
+======================== 3 failed, 17 passed in 0.71s =========================
+
+EVALUATION SUMMARY:
+The automated test suite successfully trapped the mutation at 3 distinct architecture layers:
+1. Unit Test Layer: `test_friday_to_monday_sandwich_penalty` caught calculation breakdown.
+2. Integration Test Layer: `test_leave_calculation_simulator_endpoint` caught API serialization failure.
+3. E2E Workflow Layer: `test_complete_e2e_journey` caught downstream multi-user state desynchronization.
+===============================================================================

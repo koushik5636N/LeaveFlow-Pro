@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeaveFlow Pro — Enterprise Leave Approval & Policy Enforcement System</title>
+  <meta name="description" content="AI-Powered Enterprise Leave Approval, Sandwich Rule Enforcement, Multi-Tier Workflow & Policy Verification Engine.">
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top App Header & Persona Switcher -->
+  <header class="header">
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <div>
+        <div class="brand-title">
+          LeaveFlow Pro
+          <span class="brand-badge">Enterprise v1.0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <!-- Live Evaluator Role Switcher -->
+      <div class="role-switcher-container">
+        <span class="role-switcher-label">🎭 Switch Persona:</span>
+        <select id="demo-role-select" class="role-select" aria-label="Switch Persona">
+          <!-- Populated dynamically via JS -->
+        </select>
+      </div>
+
+      <!-- Current User Badge -->
+      <div class="user-badge">
+        <div id="user-avatar-initials" class="user-avatar">SC</div>
+        <div>
+          <div id="user-name" style="font-weight: 700; font-size: 0.85rem;">Sarah Chen</div>
+          <div id="user-role-tag" style="font-size: 0.7rem; color: var(--text-muted);">EMPLOYEE • ENGINEERING</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="container">
+
+    <!-- Leave Balances Section -->
+    <section class="balances-grid" aria-label="Leave Balances">
+      <div class="balance-card paid">
+        <div class="balance-header">
+          <span class="balance-title">Annual Paid Leave</span>
+          <span class="balance-icon">🌴</span>
+        </div>
+        <div class="balance-value-row">
+          <span id="bal-paid" class="balance-value">14.0</span>
+          <span class="balance-total">/ 18.0 days</span>
+        </div>
+        <div class="balance-hint">Accrued monthly • Sandwich rule active</div>
+      </div>
+
+      <div class="balance-card sick">
+        <div class="balance-header">
+          <span class="balance-title">Sick & Medical Leave</span>
+          <span class="balance-icon">🏥</span>
+        </div>
+        <div class="balance-value-row">
+          <span id="bal-sick" class="balance-value">8.0</span>
+          <span class="balance-total">/ 10.0 days</span>
+        </div>
+        <div class="balance-hint">&gt;2 days requires medical certificate</div>
+      </div>
+
+      <div class="balance-card comp">
+        <div class="balance-header">
+          <span class="balance-title">Compensatory Off</span>
+          <span class="balance-icon">⏳</span>
+        </div>
+        <div class="balance-value-row">
+          <span id="bal-comp" class="balance-value">2.0</span>
+          <span class="balance-total">earned</span>
+        </div>
+        <div class="balance-hint">Weekend duty credit • 60d validity</div>
+      </div>
+
+      <div class="balance-card unpaid">
+        <div class="balance-header">
+          <span class="balance-title">Loss of Pay (Unpaid)</span>
+          <span class="balance-icon">📋</span>
+        </div>
+        <div class="balance-value-row">
+          <span id="bal-unpaid" class="balance-value">0.0</span>
+          <span class="balance-total">days</span>
+        </div>
+        <div class="balance-hint">Triggered when paid balance is 0</div>
+      </div>
+    </section>
+
+    <!-- Interactive Workspace Grid -->
+    <div class="workspace-grid">
+
+      <!-- Left Column: Leave Application & Real-Time Policy Simulator -->
+      <section class="card" aria-label="Apply for Leave">
+        <div class="card-header">
+          <h2 class="card-title">📝 Apply for Leave & Policy Simulator</h2>
+          <span class="badge badge-approved" style="font-size:0.7rem;">Live Policy Verification</span>
+        </div>
+
+        <form id="leave-apply-form" style="display: flex; flex-direction: column; gap: 1.15rem;">
+          <div class="form-group">
+            <label class="form-label" for="leave-type">Leave Category</label>
+            <select id="leave-type" class="form-select">
+              <option value="PAID_ANNUAL">🌴 Paid Annual Leave</option>
+              <option value="SICK_LEAVE">🏥 Sick Leave</option>
+              <option value="COMPENSATORY_OFF">⏳ Compensatory Off</option>
+              <option value="UNPAID_LEAVE">📋 Unpaid Leave (Loss of Pay)</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="start-date">Start Date</label>
+              <input type="date" id="start-date" class="form-input" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="end-date">End Date</label>
+              <input type="date" id="end-date" class="form-input" required>
+            </div>
+          </div>
+
+          <!-- Live Dynamic Policy Engine Computation Box -->
+          <div class="form-group">
+            <label class="form-label">⚙️ Real-Time Policy Calculation Breakdown</label>
+            <div id="simulation-output-box" class="policy-calc-box">
+              <!-- Rendered via JS -->
+              <div style="color:var(--text-muted); font-size:0.85rem;">Calculating policy implications...</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="leave-reason">Reason / Work Coverage Plan</label>
+            <textarea id="leave-reason" class="form-textarea" rows="2" placeholder="e.g. Attending annual family wedding. Code reviews delegated to Maya." required></textarea>
+          </div>
+
+          <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
+            <label class="checkbox-group">
+              <input type="checkbox" id="has-medical-cert">
+              <span>Medical Certificate Attached</span>
+            </label>
+            <label class="checkbox-group">
+              <input type="checkbox" id="is-emergency">
+              <span>Emergency / Unplanned Notice</span>
+            </label>
+          </div>
+
+          <button id="submit-leave-btn" type="submit" class="btn btn-primary" style="margin-top: 0.5rem;">
+            🚀 Submit into Multi-Tier Approval Workflow
+          </button>
+        </form>
+      </section>
+
+      <!-- Right Column: Multi-Tab Approvals, My Requests, Schedule & Audit Trail -->
+      <section class="card" aria-label="Workflow Workspace">
+        <!-- Navigation Tabs -->
+        <nav class="tabs-nav">
+          <button id="tab-my-leaves" class="tab-btn active" onclick="switchTab('my-leaves')">
+            📋 My Requests
+          </button>
+          <button id="tab-approvals" class="tab-btn" onclick="switchTab('approvals')">
+            📥 Reviewer Inbox <span id="approvals-count-badge" class="badge badge-pending-manager" style="font-size:0.65rem; margin-left:0.25rem;">0</span>
+          </button>
+          <button id="tab-schedule" class="tab-btn" onclick="switchTab('schedule')">
+            📅 Team Calendar
+          </button>
+          <button id="tab-audit" class="tab-btn" onclick="switchTab('audit')">
+            🛡️ Audit Trail
+          </button>
+        </nav>
+
+        <!-- Tab 1: My Requests List -->
+        <div id="view-my-leaves">
+          <div id="my-leaves-list" class="requests-list">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Tab 2: Manager/HR Approvals Inbox -->
+        <div id="view-approvals" style="display: none;">
+          <div id="pending-approvals-list" class="requests-list">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Tab 3: Team Absence Schedule -->
+        <div id="view-schedule" style="display: none;">
+          <div id="team-schedule-list" class="requests-list">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Tab 4: Immutable Audit Trail -->
+        <div id="view-audit" style="display: none; max-height: 480px; overflow-y: auto;">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Actor</th>
+                <th>Action</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="audit-table-body">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
